@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Waste Entry</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Add Your Daily Waste</h2>
+    <form id="wasteForm">
+      <input type="number" id="plastic" placeholder="Plastic (kg)" required><br>
+      <input type="number" id="food" placeholder="Food (kg)" required><br>
+      <input type="number" id="paper" placeholder="Paper (kg)" required><br>
+      <button type="submit">Submit</button>
+    </form>
+    <p id="msg"></p>
+    <a href="dashboard.html" class="button">Back to Dashboard</a>
+  </div>
+  <script>
+    document.getElementById('wasteForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const user = localStorage.getItem("user");
+      const plastic = document.getElementById("plastic").value;
+      const food = document.getElementById("food").value;
+      const paper = document.getElementById("paper").value;
+      const res = await fetch('/api/waste/add', {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user, plastic, food, paper })
+      });
+      const result = await res.json();
+      document.getElementById("msg").textContent = result.message;
+    });
+  </script>
+</body>
+</html>

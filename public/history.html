@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Waste History</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Waste Entry History</h2>
+    <ul id="historyList"></ul>
+    <a href="dashboard.html" class="button">Back to Dashboard</a>
+  </div>
+  <script>
+    const user = localStorage.getItem('user');
+    fetch(`/api/waste/${user}`)
+    .then(res => res.json())
+    .then(data => {
+      const list = document.getElementById('historyList');
+      data.forEach(e => {
+        const li = document.createElement('li');
+        li.textContent = `${e.date.slice(0,10)} - Plastic: ${e.plastic}kg, Food: ${e.food}kg, Paper: ${e.paper}kg`;
+        list.appendChild(li);
+      });
+    });
+  </script>
+</body>
+</html>

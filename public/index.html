@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EcoTracker Login</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🌿 EcoTracker</h1>
+    <p>Track your daily waste and contribute to a cleaner planet!</p>
+    <input type="text" id="username" placeholder="Enter your name">
+    <button onclick="login()">Login</button>
+  </div>
+  <script>
+    function login() {
+      const user = document.getElementById('username').value;
+      if (user) {
+        localStorage.setItem('user', user);
+        window.location.href = 'dashboard.html';
+      }
+    }
+  </script>
+</body>
+</html>

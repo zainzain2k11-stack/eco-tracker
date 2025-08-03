@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EcoTracker Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome to Your Dashboard</h1>
+    <div id="summary" class="summary-box"></div>
+    <a href="form.html" class="button">Add New Entry</a>
+    <a href="history.html" class="button">View History</a>
+    <a href="about.html" class="button">About</a>
+  </div>
+  <script>
+    const user = localStorage.getItem('user');
+    fetch(`/api/waste/${user}`)
+    .then(res => res.json())
+    .then(data => {
+      let p=0,f=0,pa=0;
+      data.forEach(e => {p+=e.plastic;f+=e.food;pa+=e.paper;});
+      document.getElementById('summary').innerHTML =
+        `<h3>${user}'s Waste Summary:</h3>
+        <p>🌍 Plastic: ${p} kg</p>
+        <p>🍕 Food: ${f} kg</p>
+        <p>📄 Paper: ${pa} kg</p>`;
+    });
+  </script>
+</body>
+</html>
